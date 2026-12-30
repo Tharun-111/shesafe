@@ -18,17 +18,16 @@ export default function SOSActiveBar() {
         <span style={{ fontSize: '18px', animation: 'sos-pulse 1s infinite' }}>🔴</span>
         <div>
           <div style={{ fontSize: '13px', fontWeight: 800, color: 'white', fontFamily: 'Sora, sans-serif' }}>
-            SOS ACTIVE
+            SIMULATED SOS
           </div>
           <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.8)' }}>
-            ID: {trackingId} · Contacts alerted
+            ID: {trackingId} · No contacts alerted
           </div>
         </div>
       </div>
       <div style={{ display: 'flex', gap: '8px' }}>
         <a
-          href={`/track/${trackingId}`}
-          target="_blank"
+          href={`#/track/${trackingId}`}
           rel="noreferrer"
           style={{
             padding: '6px 12px', borderRadius: '8px',

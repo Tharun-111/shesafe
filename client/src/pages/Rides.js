@@ -20,11 +20,7 @@ export default function Rides() {
     setLoading(true);
     try {
       let coords = { lat: 12.9347, lng: 77.6243 };
-      try {
-        await new Promise(res => navigator.geolocation.getCurrentPosition(
-          ({ coords: c }) => { coords = { lat: c.latitude, lng: c.longitude }; res(); }, res, { timeout: 5000 }
-        ));
-      } catch (e) {}
+
       await api.logRide({ ...form, coords });
       setShowForm(false);
       setForm({ vehicleNumber: '', vehicleType: 'Cab', driverName: '', fromLocation: '', toLocation: '' });
@@ -86,7 +82,7 @@ export default function Rides() {
               onChange={e => setForm({ ...form, toLocation: e.target.value })} required />
           </div>
           <div style={{ background: 'rgba(59,130,246,0.1)', border: '1px solid rgba(59,130,246,0.2)', borderRadius: '10px', padding: '12px', fontSize: '13px', color: '#93c5fd' }}>
-            📱 This ride info will be shared with your emergency contacts (simulated SMS).
+            📱 This example is logged locally; no ride information is shared.
           </div>
           <button className="btn btn-primary" type="submit" disabled={loading} style={{ width: '100%', padding: '14px' }}>
             {loading ? 'Logging...' : 'Log Ride & Share with Contacts'}
@@ -120,7 +116,7 @@ export default function Rides() {
               </span>
               {ride.sharedWith?.length > 0 && (
                 <span style={{ fontSize: '11px', color: '#6ee7b7' }}>
-                  ✅ Shared with {ride.sharedWith.length} contacts
+                  ✅ Simulated recipients {ride.sharedWith.length} contacts
                 </span>
               )}
             </div>

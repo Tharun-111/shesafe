@@ -14,23 +14,7 @@ export default function Home() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    // Get safety score based on user's location (or fallback)
-    if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(
-        ({ coords }) => {
-          api.getSafetyScore(coords.latitude, coords.longitude)
-            .then(({ data }) => setSafetyScore(data))
-            .catch(() => setSafetyScore({ safetyScore: 72, nearbyAlerts: 2 }));
-        },
-        () => {
-          // Fallback: use Bangalore coords
-          api.getSafetyScore(12.9347, 77.6243)
-            .then(({ data }) => setSafetyScore(data))
-            .catch(() => setSafetyScore({ safetyScore: 72, nearbyAlerts: 2 }));
-        }
-      );
-    }
-
+    api.getSafetyScore().then(({data})=>setSafetyScore(data));
     api.getActiveTrip()
       .then(({ data }) => setActiveTrip(data))
       .catch(() => {});
@@ -70,7 +54,7 @@ export default function Home() {
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div>
             <p style={{ fontSize: '12px', color: 'var(--muted)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-              Area Safety Score
+              Simulated Safety Score
             </p>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: '6px', marginTop: '4px' }}>
               <span style={{ fontSize: '42px', fontWeight: 800, color: scoreColor, fontFamily: 'Sora, sans-serif', lineHeight: 1 }}>
@@ -124,7 +108,7 @@ export default function Home() {
           <p style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>
             Tracking ID: <strong style={{ color: 'white' }}>{trackingId}</strong>
           </p>
-          <a href={`/track/${trackingId}`} target="_blank" rel="noreferrer"
+          <a href={`#/track/${trackingId}`} rel="noreferrer"
             style={{ display: 'inline-block', marginTop: '8px', color: 'var(--rose)', fontSize: '13px', fontWeight: 700 }}>
             Share Tracking Link →
           </a>
@@ -174,7 +158,7 @@ export default function Home() {
 
       {/* Discreet mode link */}
       <div style={{ textAlign: 'center', marginTop: '24px', paddingBottom: '8px' }}>
-        <a href="/discreet" style={{ color: 'var(--muted)', fontSize: '12px', textDecoration: 'none' }}>
+        <a href="#/discreet" style={{ color: 'var(--muted)', fontSize: '12px', textDecoration: 'none' }}>
           🔒 Switch to Discreet Mode
         </a>
       </div>

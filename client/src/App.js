@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { SOSProvider } from './context/SOSContext';
 
@@ -28,13 +28,13 @@ const ProtectedRoute = ({ children }) => {
 };
 
 const AppShell = ({ children }) => (
-  <SOSProvider>
+  <>
     <SOSCountdownModal />
     <SOSActiveBar />
     {children}
     <SOSButton />
     <BottomNav />
-  </SOSProvider>
+  </>
 );
 
 function AppRoutes() {
@@ -63,10 +63,11 @@ function AppRoutes() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <AuthProvider>
-        <AppRoutes />
+        <div role="note" style={{padding:10,background:"#7f1d1d",color:"white",textAlign:"center",fontWeight:700}}>PORTFOLIO SIMULATION ONLY — not an emergency service. No real SMS, GPS, tracking, or contact.</div>
+        <SOSProvider><AppRoutes /></SOSProvider>
       </AuthProvider>
-    </BrowserRouter>
+    </HashRouter>
   );
 }

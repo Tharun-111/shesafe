@@ -33,7 +33,7 @@ export default function SOSButton() {
         gap: '2px',
         letterSpacing: '0.05em',
       }}
-      aria-label="Trigger SOS"
+      aria-label="Simulate SOS"
     >
       <span style={{ fontSize: '20px', lineHeight: 1 }}>🆘</span>
       <span>SOS</span>

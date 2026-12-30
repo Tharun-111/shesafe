@@ -23,7 +23,7 @@ export default function Login() {
     }
   };
 
-  const fillDemo = () => setForm({ email: 'priya@shesafe.com', password: 'demo1234' });
+  const fillDemo = () => setForm({ email: 'demo@example.test', password: 'demo1234' });
 
   return (
     <div style={{
@@ -38,7 +38,7 @@ export default function Login() {
           SheSafe
         </h1>
         <p style={{ color: 'var(--muted)', fontSize: '14px', marginTop: '6px' }}>
-          Your Women's Safety Companion
+          Fictional safety scenario simulator — no real protection
         </p>
       </div>
 

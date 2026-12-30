@@ -65,7 +65,7 @@ export default function Contacts() {
           </div>
           <div>
             <label className="label">Phone Number</label>
-            <input className="input" type="tel" placeholder="10-digit phone number" value={form.phone}
+            <input className="input" type="tel" placeholder="0000000000 (demo only)" value={form.phone}
               onChange={e => setForm({ ...form, phone: e.target.value })} required />
           </div>
           <div>

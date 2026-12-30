@@ -25,12 +25,7 @@ export default function Trips() {
     try {
       const eta = new Date(`${form.etaDate}T${form.etaTime}`).toISOString();
       let coords = { lat: 12.9347, lng: 77.6243 };
-      try {
-        await new Promise((res) => navigator.geolocation.getCurrentPosition(
-          ({ coords: c }) => { coords = { lat: c.latitude, lng: c.longitude }; res(); },
-          res, { timeout: 5000 }
-        ));
-      } catch (e) {}
+
       await api.startTrip({ ...form, eta, startCoords: coords });
       setShowForm(false);
       setForm({ destination: '', startLocation: '', etaDate: '', etaTime: '' });
@@ -62,12 +57,12 @@ export default function Trips() {
           <h3 style={{ fontWeight: 700, fontSize: '16px' }}>Start a New Trip</h3>
           <div>
             <label className="label">From (Start Location)</label>
-            <input className="input" placeholder="e.g. Home, Koramangala"
+            <input className="input" placeholder="e.g. Fictional home"
               value={form.startLocation} onChange={e => setForm({ ...form, startLocation: e.target.value })} required />
           </div>
           <div>
             <label className="label">Destination</label>
-            <input className="input" placeholder="e.g. Office, MG Road"
+            <input className="input" placeholder="e.g. Fictional office"
               value={form.destination} onChange={e => setForm({ ...form, destination: e.target.value })} required />
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
@@ -87,7 +82,7 @@ export default function Trips() {
             ⚠️ If you don't mark yourself safe 10 min after ETA, your contacts will be auto-alerted.
           </div>
           <button className="btn btn-primary" type="submit" disabled={loading} style={{ width: '100%', padding: '14px' }}>
-            {loading ? 'Starting...' : 'Start Trip & Notify Contacts'}
+            {loading ? 'Starting...' : 'Simulate Trip'}
           </button>
         </form>
       )}

@@ -42,7 +42,7 @@ export default function Register() {
           Create Account
         </h1>
         <p style={{ color: 'var(--muted)', fontSize: '13px', marginTop: '4px' }}>
-          Join SheSafe — Stay protected
+          Real registrations disabled in this demo
         </p>
       </div>
 

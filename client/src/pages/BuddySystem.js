@@ -18,7 +18,7 @@ export default function BuddySystem() {
   useEffect(() => {
     loadData();
     socket.on('buddy:matched', ({ chatRoomId }) => {
-      alert('🎉 You have been matched with a travel buddy!');
+      alert('🎉 Fictional demo match recorded.');
       setActiveChatRoom(chatRoomId);
       loadData();
     });
@@ -39,7 +39,7 @@ export default function BuddySystem() {
     try {
       const { data } = await api.createBuddyRequest(form);
       if (data.chatRoomId) {
-        alert('🎉 Instantly matched with a buddy!');
+        alert('🎉 Matched with a scripted fictional buddy!');
         setActiveChatRoom(data.chatRoomId);
       } else {
         alert('✅ Request posted! You will be notified when matched.');

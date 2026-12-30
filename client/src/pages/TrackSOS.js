@@ -111,7 +111,7 @@ export default function TrackSOS() {
               {lastLocation.lat.toFixed(6)}, {lastLocation.lng.toFixed(6)}
             </div>
             <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>
-              {sosData.locationHistory?.length || 0} location updates received
+              {sosData.locationHistory?.length || 0} fictional snapshots
             </div>
           </div>
         )}
@@ -147,7 +147,7 @@ export default function TrackSOS() {
         {sosData.alertsSent?.length > 0 && (
           <div className="card">
             <div style={{ fontSize: '12px', color: 'var(--muted)', fontWeight: 700, marginBottom: '10px' }}>
-              📱 CONTACTS ALERTED ({sosData.alertsSent.length})
+              📱 SIMULATED ALERT LOG ({sosData.alertsSent.length})
             </div>
             {sosData.alertsSent.map((alert, i) => (
               <div key={i} style={{ padding: '8px', background: 'var(--bg3)', borderRadius: '8px', marginBottom: '6px' }}>
@@ -161,7 +161,7 @@ export default function TrackSOS() {
 
         {isActive && (
           <div style={{ padding: '14px', background: 'rgba(225,29,72,0.1)', border: '1px solid rgba(225,29,72,0.2)', borderRadius: '12px', textAlign: 'center', fontSize: '13px', color: 'var(--rose-light)' }}>
-            🔴 Live tracking active · Location updates every 60 seconds
+            🔴 Fictional location snapshot only; no live tracking
           </div>
         )}
       </div>

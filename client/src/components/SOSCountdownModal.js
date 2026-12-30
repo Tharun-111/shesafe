@@ -44,10 +44,10 @@ export default function SOSCountdownModal() {
         </div>
 
         <h2 style={{ fontSize: '22px', fontWeight: 800, marginBottom: '8px', color: 'var(--rose)' }}>
-          SOS Activating
+          Simulated SOS starting
         </h2>
         <p style={{ color: 'var(--muted)', fontSize: '14px', marginBottom: '28px', lineHeight: 1.5 }}>
-          Sending emergency alerts to your contacts in <strong style={{ color: 'white' }}>{countdown} seconds</strong>
+          Recording a fictional SOS scenario in <strong style={{ color: 'white' }}>{countdown} seconds</strong>
         </p>
 
         <button

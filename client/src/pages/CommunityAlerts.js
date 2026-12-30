@@ -16,10 +16,7 @@ export default function CommunityAlerts() {
 
   useEffect(() => {
     loadAlerts();
-    navigator.geolocation?.getCurrentPosition(
-      ({ coords }) => setUserLocation({ lat: coords.latitude, lng: coords.longitude }),
-      () => setUserLocation({ lat: 12.9347, lng: 77.6243 })
-    );
+    setUserLocation({lat:12.9347,lng:77.6243});
 
     // Real-time new alerts
     socket.on('alert:new', (alert) => setAlerts(prev => [alert, ...prev]));
@@ -61,7 +58,7 @@ export default function CommunityAlerts() {
     const d = dangers[Math.floor(Math.random() * dangers.length)];
     const offset = () => (Math.random() - 0.5) * 0.02;
     const coords = { lat: (userLocation?.lat || 12.9347) + offset(), lng: (userLocation?.lng || 77.6243) + offset() };
-    await api.createAlert({ ...d, location: 'Near current location', coords, anonymous: true });
+    await api.createAlert({ ...d, location: 'Fictional grid', coords, anonymous: true });
     loadAlerts();
   };
 
