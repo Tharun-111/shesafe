@@ -227,3 +227,8 @@ shesafe/
 ---
 
 *Built with ❤️ for women's safety. SDG 5 · SDG 11*
+
+
+## Public portfolio simulation (separate `portfolio-demo` branch)
+
+This simulated frontend is not an emergency service. It does not obtain GPS, send SMS, contact anyone, connect to a real backend, or offer actual communication with other users. Fake login is `demo@example.test` / `demo1234` and all activity stays in tab memory. Use only fictional sample data. Countdown, cancellation, simulated incident closure, fictional map, trips, ride records, alert log, and scripted buddy interactions are demonstrable. The original server and deployment are not used.
