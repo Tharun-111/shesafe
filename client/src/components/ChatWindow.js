@@ -51,7 +51,7 @@ export default function ChatWindow({ chatRoomId, onClose }) {
     <div style={{
       position: 'fixed', bottom: 0, left: 0, right: 0,
       background: 'var(--bg2)', borderTop: '1px solid var(--border)',
-      zIndex: 500, display: 'flex', flexDirection: 'column',
+      zIndex: 1100, display: 'flex', flexDirection: 'column',
       height: '60vh', maxWidth: '480px', margin: '0 auto',
     }}>
       {/* Header */}
@@ -60,7 +60,7 @@ export default function ChatWindow({ chatRoomId, onClose }) {
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
       }}>
         <div>
-          <div style={{ fontWeight: 700, fontSize: '15px' }}>Buddy Chat</div>
+          <div style={{ fontWeight: 700, fontSize: '15px' }}>Simulated Buddy Chat</div>
           <div style={{ fontSize: '11px', color: 'var(--muted)' }}>Room: {chatRoomId.slice(-8)}</div>
         </div>
         <button onClick={onClose} style={{ background: 'none', border: 'none', color: 'var(--muted)', fontSize: '20px', cursor: 'pointer' }}>✕</button>
@@ -70,7 +70,7 @@ export default function ChatWindow({ chatRoomId, onClose }) {
       <div style={{ flex: 1, overflowY: 'auto', padding: '16px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
         {messages.length === 0 && (
           <div style={{ textAlign: 'center', color: 'var(--muted)', fontSize: '14px', marginTop: '40px' }}>
-            Say hi to your travel buddy! 👋
+            Try a fictional message. No other person receives it.
           </div>
         )}
         {messages.map((msg, i) => {
@@ -101,7 +101,7 @@ export default function ChatWindow({ chatRoomId, onClose }) {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={handleKey}
-          placeholder="Type a message..."
+          placeholder="Type a fictional message..."
           style={{ flex: 1 }}
         />
         <button

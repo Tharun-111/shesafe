@@ -65,7 +65,7 @@ export default function App() {
   return (
     <HashRouter>
       <AuthProvider>
-        <div role="note" style={{padding:10,background:"#7f1d1d",color:"white",textAlign:"center",fontWeight:700}}>PORTFOLIO SIMULATION ONLY — not an emergency service. No real SMS, GPS, tracking, or contact.</div>
+        <div role="note" style={{padding:10,background:"#7f1d1d",color:"white",textAlign:"center",fontWeight:700}}>PORTFOLIO SIMULATION ONLY — not an emergency service. No real SMS, GPS, tracking, or contact. Use fictional examples only.</div>
         <SOSProvider><AppRoutes /></SOSProvider>
       </AuthProvider>
     </HashRouter>

@@ -44,7 +44,7 @@ export default function Contacts() {
       </div>
 
       <p style={{ color: 'var(--muted)', fontSize: '13px', marginBottom: '20px' }}>
-        These contacts receive simulated SMS alerts when you trigger SOS, start a trip, or log a ride.
+        Use fictional contacts only. These names label local simulated alert records; no SMS is sent.
       </p>
 
       {contacts.length === 0 && !showForm && (
@@ -79,7 +79,7 @@ export default function Contacts() {
           </div>
           <div>
             <label className="label">Email (optional)</label>
-            <input className="input" type="email" placeholder="contact@email.com" value={form.email}
+            <input className="input" type="email" placeholder="contact@example.test" value={form.email}
               onChange={e => setForm({ ...form, email: e.target.value })} />
           </div>
           <button className="btn btn-primary" type="submit" disabled={loading} style={{ width: '100%', padding: '14px' }}>
@@ -118,7 +118,7 @@ export default function Contacts() {
 
       {contacts.length > 0 && (
         <div style={{ marginTop: '24px', padding: '14px', background: 'rgba(16,185,129,0.1)', border: '1px solid rgba(16,185,129,0.2)', borderRadius: '12px', fontSize: '13px', color: '#6ee7b7' }}>
-          ✅ {contacts.length} contact{contacts.length > 1 ? 's' : ''} will receive alerts during emergencies
+          ✅ {contacts.length} contact{contacts.length > 1 ? 's' : ''} included in simulated alert records
         </div>
       )}
     </div>

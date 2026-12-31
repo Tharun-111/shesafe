@@ -45,7 +45,7 @@ export default function Login() {
       <form onSubmit={handleSubmit} style={{ width: '100%', maxWidth: '380px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
         <div>
           <label className="label">Email</label>
-          <input className="input" type="email" placeholder="you@email.com"
+          <input className="input" type="email" placeholder="demo@example.test"
             value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} required />
         </div>
         <div>
@@ -71,9 +71,9 @@ export default function Login() {
       </form>
 
       <p style={{ marginTop: '24px', color: 'var(--muted)', fontSize: '14px' }}>
-        No account?{' '}
+        Demo account only.{' '}
         <Link to="/register" style={{ color: 'var(--rose)', fontWeight: 700, textDecoration: 'none' }}>
-          Register
+          About registration
         </Link>
       </p>
 

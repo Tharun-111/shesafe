@@ -63,12 +63,12 @@ export default function Rides() {
           </div>
           <div>
             <label className="label">Vehicle Number</label>
-            <input className="input" placeholder="e.g. KA 01 AB 1234" value={form.vehicleNumber}
+            <input className="input" placeholder="e.g. DEMO-VEHICLE" value={form.vehicleNumber}
               onChange={e => setForm({ ...form, vehicleNumber: e.target.value })} required />
           </div>
           <div>
             <label className="label">Driver Name</label>
-            <input className="input" placeholder="Driver's name (optional)" value={form.driverName}
+            <input className="input" placeholder="Fictional driver (optional)" value={form.driverName}
               onChange={e => setForm({ ...form, driverName: e.target.value })} />
           </div>
           <div>
@@ -85,7 +85,7 @@ export default function Rides() {
             📱 This example is logged locally; no ride information is shared.
           </div>
           <button className="btn btn-primary" type="submit" disabled={loading} style={{ width: '100%', padding: '14px' }}>
-            {loading ? 'Logging...' : 'Log Ride & Share with Contacts'}
+            {loading ? 'Logging...' : 'Log Fictional Ride'}
           </button>
         </form>
       )}

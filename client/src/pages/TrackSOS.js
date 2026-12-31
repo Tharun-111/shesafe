@@ -71,7 +71,7 @@ export default function TrackSOS() {
       }}>
         <div>
           <div style={{ fontSize: '12px', fontWeight: 700, opacity: 0.8, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-            {isActive ? '🔴 LIVE SOS TRACKING' : '✅ SOS RESOLVED'}
+            {isActive ? '🔴 SIMULATED SOS TRACKING' : '✅ SOS RESOLVED'}
           </div>
           <div style={{ fontSize: '18px', fontWeight: 800, color: 'white', fontFamily: 'Sora, sans-serif' }}>
             {sosData.user?.name || 'Unknown User'}
@@ -105,7 +105,7 @@ export default function TrackSOS() {
         {lastLocation && (
           <div className="card">
             <div style={{ fontSize: '12px', color: 'var(--muted)', fontWeight: 700, marginBottom: '6px' }}>
-              {isActive ? '📍 LIVE LOCATION' : '📍 LAST KNOWN LOCATION'}
+              {isActive ? '📍 FICTIONAL LOCATION' : '📍 LAST SAMPLE LOCATION'}
             </div>
             <div style={{ fontFamily: 'monospace', fontSize: '15px', color: isActive ? 'var(--rose)' : 'var(--success)' }}>
               {lastLocation.lat.toFixed(6)}, {lastLocation.lng.toFixed(6)}

@@ -9,7 +9,7 @@ export const emit=(name,data)=>{(listeners.get(name)||new Set()).forEach(fn=>fn(
 export const socket={
  on(name,fn){if(!listeners.has(name))listeners.set(name,new Set());listeners.get(name).add(fn);},
  off(name){listeners.delete(name);},
- emit(name,data){if(name==='chat:message'){const row={...data,_id:id(),sender:data.senderId,createdAt:now()};state.messages.push(row);emit(name,row);}}
+ emit(name,data){if(name==='chat:message'){const row={...data,_id:id(),sender:data.senderId,sentAt:now()};state.messages.push(row);emit(name,row);}}
 };
 export function log(type,message){const rows=state.contacts.map(c=>({contactName:c.name,contactPhone:"DEMO ONLY",type,message:"SIMULATION ONLY: "+message,sentAt:now(),status:"SIMULATED"}));state.inbox.unshift(...rows);return rows}
 export function triggerSOS(){

@@ -20,6 +20,10 @@ jobs:
           node-version: '22'
       - run: npm ci
         working-directory: client
+      - run: npm test -- --watchAll=false --runInBand
+        working-directory: client
+        env:
+          CI: 'true'
       - run: npm run build
         working-directory: client
         env:

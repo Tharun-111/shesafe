@@ -79,7 +79,7 @@ export default function Trips() {
             </div>
           </div>
           <div style={{ background: 'rgba(245,158,11,0.1)', border: '1px solid rgba(245,158,11,0.2)', borderRadius: '10px', padding: '12px', fontSize: '13px', color: '#fcd34d' }}>
-            ⚠️ If you don't mark yourself safe 10 min after ETA, your contacts will be auto-alerted.
+            ⚠️ After the sample ETA, reopening the trip list creates a local simulated alert. No real contacts are alerted.
           </div>
           <button className="btn btn-primary" type="submit" disabled={loading} style={{ width: '100%', padding: '14px' }}>
             {loading ? 'Starting...' : 'Simulate Trip'}
@@ -117,7 +117,7 @@ export default function Trips() {
             )}
             {trip.status === 'OVERDUE' && (
               <div style={{ marginTop: '10px', padding: '10px', background: 'rgba(239,68,68,0.1)', borderRadius: '8px', fontSize: '13px', color: '#fca5a5' }}>
-                🚨 Auto-alert sent to your contacts!
+                🚨 Simulated overdue alert recorded locally.
               </div>
             )}
           </div>

@@ -2,6 +2,28 @@
 
 > A MERN stack hackathon project for **SDG 5: Gender Equality** and **SDG 11: Sustainable Cities & Communities**
 
+> **Portfolio branch: fictional safety workflow simulator, not an emergency service.**
+> The `portfolio-demo` client uses tab-local fictional state, not the original MERN backend.
+> It does not access GPS, send SMS, contact anyone, or connect to real tracking or chat services.
+> Use fictional example data only. The original project architecture and full-stack setup notes below describe the separately preserved main branch.
+
+### Run and verify this portfolio simulator
+
+```bash
+git clone --branch portfolio-demo https://github.com/Tharun-111/shesafe.git
+cd shesafe/client
+npm ci
+npm test -- --watchAll=false --runInBand
+npm start
+```
+
+For a static production build: `PUBLIC_URL=. npm run build` (POSIX shell).
+The portfolio CI runs its eight local simulator regression tests before building the Pages artifact.
+The tests cover contact validation, isolated local state, simulated SOS resolution, trip lifecycle,
+overdues, alert voting, ride logs, and scripted buddy messages. The simulator is fictional and has
+not been validated for real-world safety decisions. No registration form or external script/font/map
+requests are required for the portfolio build.
+
 ---
 
 ## ✨ Features

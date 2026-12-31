@@ -66,7 +66,7 @@ export default function BuddySystem() {
       </div>
 
       <p style={{ color: 'var(--muted)', fontSize: '13px', marginBottom: '20px', lineHeight: 1.5 }}>
-        Find a travel companion with a similar route for safer commutes.
+        Try a fictional match on a sample route. No real people are contacted.
       </p>
 
       {showForm && (
@@ -74,12 +74,12 @@ export default function BuddySystem() {
           <h3 style={{ fontWeight: 700, fontSize: '16px' }}>Find a Travel Buddy</h3>
           <div>
             <label className="label">From</label>
-            <input className="input" placeholder="e.g. Koramangala" value={form.fromLocation}
+            <input className="input" placeholder="e.g. Sample village" value={form.fromLocation}
               onChange={e => setForm({ ...form, fromLocation: e.target.value })} required />
           </div>
           <div>
             <label className="label">To</label>
-            <input className="input" placeholder="e.g. MG Road" value={form.toLocation}
+            <input className="input" placeholder="e.g. Sample market" value={form.toLocation}
               onChange={e => setForm({ ...form, toLocation: e.target.value })} required />
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>

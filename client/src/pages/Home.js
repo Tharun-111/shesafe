@@ -110,7 +110,7 @@ export default function Home() {
           </p>
           <a href={`#/track/${trackingId}`} rel="noreferrer"
             style={{ display: 'inline-block', marginTop: '8px', color: 'var(--rose)', fontSize: '13px', fontWeight: 700 }}>
-            Share Tracking Link →
+            Inspect Local Tracking Example →
           </a>
         </div>
       )}
@@ -121,10 +121,10 @@ export default function Home() {
       </h2>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginBottom: '24px' }}>
         {[
-          { icon: '🧭', label: 'Start Trip', sub: 'Share your journey', path: '/trips', color: '#3b82f6' },
-          { icon: '🚕', label: 'Log Ride', sub: 'Share vehicle info', path: '/rides', color: '#8b5cf6' },
+          { icon: '🧭', label: 'Start Trip', sub: 'Simulate a journey', path: '/trips', color: '#3b82f6' },
+          { icon: '🚕', label: 'Log Ride', sub: 'Log sample vehicle info', path: '/rides', color: '#8b5cf6' },
           { icon: '📍', label: 'Alert Map', sub: 'View danger zones', path: '/alerts', color: '#f59e0b' },
-          { icon: '🤝', label: 'Find Buddy', sub: 'Travel together', path: '/buddy', color: '#10b981' },
+          { icon: '🤝', label: 'Find Buddy', sub: 'Simulated match', path: '/buddy', color: '#10b981' },
         ].map(({ icon, label, sub, path, color }) => (
           <button
             key={path}
